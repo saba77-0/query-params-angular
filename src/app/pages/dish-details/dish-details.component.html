@@ -1,0 +1,26 @@
+<main class="details-page">
+  <button type="button" class="back" (click)="back()">← Back to dishes</button>
+
+  @if (state().loading) {
+    <p class="status" role="status">Loading dish details...</p>
+  } @else if (state().error) {
+    <p class="status error" role="alert">{{ state().error }}</p>
+  } @else {
+    @if (state().dish; as dish) {
+      <article class="details-card">
+        <img [src]="imageUrl(dish)" [alt]="dish.name" />
+        <div class="details-copy">
+          <p class="category">{{ dish.categoryName }}</p>
+          <h1>{{ dish.name }}</h1>
+          <p class="description">{{ dish.description }}</p>
+          <div class="meta">
+            <strong>{{ dish.price | currency:'EUR' }}</strong>
+            <span [class.unavailable]="!dish.isAvailable">
+              {{ dish.isAvailable ? 'Available' : 'Unavailable' }}
+            </span>
+          </div>
+        </div>
+      </article>
+    }
+  }
+</main>

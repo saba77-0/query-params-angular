@@ -1,0 +1,33 @@
+<main class="dishes-page">
+  <header>
+    <div>
+      <p class="eyebrow">Step Academy</p>
+    </div>
+
+  </header>
+
+  @if (dishState().loading) {
+    <p class="status" role="status">Loading dishes...</p>
+  } @else if (dishState().error) {
+    <p class="status error" role="alert">{{ dishState().error }}</p>
+  } @else if (dishState().dishes.length === 0) {
+    <p class="status">No dishes match your filters.</p>
+  } @else {
+    <section class="dish-grid" aria-label="Dishes">
+      @for (dish of dishState().dishes; track dish.id) {
+        <article class="dish-card">
+          <button type="button" class="dish-open" (click)="openDish(dish)">
+            <img [src]="imageUrl(dish)" [alt]="dish.name" />
+            <div class="dish-info">
+              <div>
+                <h2>{{ dish.name }}</h2>
+                <p>{{ dish.description }}</p>
+              </div>
+              <strong>{{ dish.price | currency:'EUR' }}</strong>
+            </div>
+          </button>
+        </article>
+      }
+    </section>
+  }
+</main>
